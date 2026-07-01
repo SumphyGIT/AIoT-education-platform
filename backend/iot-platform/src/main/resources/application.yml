@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: iot-education-platform
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3307/iot_platform?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8
+    username: root
+    password: ${MYSQL_PASSWORD:changeme}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+  jackson:
+    serialization:
+      FAIL_ON_EMPTY_BEANS: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET:changeme}
+  expiration: 86400000  # 24小时
+
+agent-engine:
+  url: http://localhost:5000
+
+ai:
+  agent:
+    api-key: "${AI_AGENT_API_KEY:changeme}"
+    url: http://localhost:5001
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] [%X{traceId:-N/A}] %-5level %logger{36} - %msg%n"
+  level:
+    com.iot: DEBUG
+    root: INFO
